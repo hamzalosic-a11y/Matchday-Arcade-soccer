@@ -471,6 +471,91 @@ canvas#game{filter:saturate(1.08) contrast(1.025)}
 .mdPenHint{margin-top:9px;color:#9fb1c3;font:700 10px 'Barlow',sans-serif;letter-spacing:.08em}
 @media(max-height:560px){#mdPenaltyScreen{bottom:58px;padding:8px 12px}.mdPenTargets{margin-top:6px}.mdPenAngle{padding:5px}.mdPenAngle i{height:14px}}
 
+
+/* MATCHDAY UI REFRESH — visual-only menu polish; gameplay and event handlers untouched */
+#menu{
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(255,210,63,.16),transparent 42%),
+    radial-gradient(ellipse at 8% 45%,rgba(50,110,190,.14),transparent 34%),
+    linear-gradient(155deg,rgba(5,11,22,.97),rgba(10,19,34,.96) 55%,rgba(6,14,27,.98));
+  padding:clamp(18px,3vw,34px) clamp(12px,3vw,28px) 48px;
+  gap:0;
+  isolation:isolate;
+}
+#menu:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+#menu h1{
+  font-size:clamp(58px,10vw,104px);letter-spacing:-.035em;
+  text-shadow:0 8px 36px rgba(255,210,63,.16);
+  margin:8px 0 3px;
+}
+#menu h1 span{color:var(--acc);text-shadow:0 0 28px rgba(255,210,63,.22)}
+#menu>.sub{font-size:clamp(13px,1.7vw,16px);letter-spacing:.035em;margin:2px 0 14px;color:#b8c6dc}
+#menu>#mdStatsOpen{border-color:#ffffff20!important;background:rgba(23,39,66,.8)!important;border-radius:999px!important;padding:9px 15px!important;transition:.18s ease}
+#menu>#mdStatsOpen:hover{border-color:#ffd23f99!important;transform:translateY(-1px)}
+#menu .row{width:min(100%,980px);gap:9px 12px;margin:12px auto 5px}
+#menu .seg{border-color:rgba(151,180,222,.2);background:rgba(17,31,53,.88);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#menu .seg button{padding:10px 15px;transition:background .16s,color .16s,transform .16s}
+#menu .seg button:hover:not(.on){background:rgba(255,255,255,.07);color:#fff}
+#menu .seg button.on{background:linear-gradient(135deg,#ffe47b,#ffd23f);color:#171300;box-shadow:0 2px 12px rgba(255,210,63,.18)}
+#menu #tabSeg{border-radius:999px;padding:4px}
+#menu #tabSeg button{border-radius:999px;padding:9px 22px}
+#menu #tSearch{width:min(560px,100%);margin:12px auto 2px;border-radius:12px;background:rgba(17,31,53,.94);border-color:rgba(151,180,222,.25);padding:13px 16px;box-shadow:0 8px 26px rgba(0,0,0,.16)}
+#menu #teamCountryFilter{width:min(340px,100%)!important;border-radius:10px!important;background:rgba(17,31,53,.94)!important;border-color:rgba(151,180,222,.25)!important}
+#menu .cols{width:min(100%,980px);gap:14px;margin:10px auto 2px}
+#menu .col{min-width:0}
+#menu .col h2{font-size:21px;letter-spacing:.04em;text-transform:uppercase;color:#d5dfef;margin:0 0 8px 4px}
+#menu .col .lst{max-height:34vh;min-height:170px;padding:8px;background:rgba(15,28,49,.82);border-color:rgba(151,180,222,.19);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.15)}
+#menu .team{padding:9px 10px;border-radius:10px}
+#menu .team:hover{background:rgba(62,88,132,.42)}
+#menu .team.sel{background:linear-gradient(100deg,rgba(255,210,63,.17),rgba(255,210,63,.055));border-color:rgba(255,210,63,.7);box-shadow:inset 3px 0 var(--acc)}
+#menu .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9fb0cc}
+#menu .go{border-radius:13px;min-width:min(320px,100%);box-shadow:0 5px 0 #aa8500,0 12px 26px rgba(255,210,63,.12)}
+#menu .go:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#menu .go.alt{border:1px solid rgba(151,180,222,.24);box-shadow:0 4px 0 #081326;background:linear-gradient(135deg,#203657,#172944)}
+#menu #btnTraining{background:linear-gradient(135deg,#174b3c,#123529)!important;color:#a9ffd5!important;border-color:#4ed49b!important;box-shadow:0 4px 0 #09251d,0 8px 22px rgba(45,211,145,.1)}
+#menu #btnQuickMatch{background:linear-gradient(135deg,#344b72,#1a2d4b);border-color:#7396c9;box-shadow:0 4px 0 #0c1630}
+#menu #btnStart{font-size:clamp(27px,4vw,34px);padding:15px 34px}
+#menu .tr{width:min(100%,980px);gap:9px;margin:16px auto 8px!important}
+#menu .tr button{
+  flex:1 1 145px;min-height:46px;padding:10px 13px;border-radius:11px;
+  border:1px solid rgba(151,180,222,.22);background:rgba(22,39,65,.92);
+  color:#e9f0fb;font-weight:700;transition:transform .16s,border-color .16s,background .16s;
+}
+#menu .tr button:hover{transform:translateY(-2px);border-color:rgba(255,210,63,.65);background:#243d62}
+#menu #btnPlayerCareer{background:linear-gradient(120deg,#174b3c,#183d38);color:#baffdc}
+#menu #btnDt{border-color:#9d7bd5;color:#e3d4ff;background:linear-gradient(120deg,#30244c,#1b2945)}
+#menu #btnOnline{border-color:#5b9be4;color:#c7e2ff}
+#menu #mdCupPanel,#menu #mdGrowthRow{width:min(100%,980px);margin:10px auto 0}
+#menu #mdCupPanel{border:1px solid rgba(255,210,63,.22);border-radius:16px;background:linear-gradient(135deg,rgba(43,39,24,.58),rgba(17,31,53,.86));padding:14px}
+#menu #mdGrowthRow>div{border-radius:14px!important;border-color:rgba(151,180,222,.2)!important;background:rgba(17,31,53,.86)!important;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+#menu .help{border-color:rgba(151,180,222,.2);background:rgba(17,31,53,.82);border-radius:14px}
+@media(max-width:620px){
+ #menu{padding:12px 10px 34px}
+ #menu h1{font-size:64px}
+ #menu .cols{gap:8px}
+ #menu .col h2{font-size:17px}
+ #menu .col .lst{min-height:140px;max-height:30vh;padding:5px}
+ #menu .team{padding:7px 5px}
+ #menu .row{gap:7px}
+ #menu .lbl{width:100%;text-align:center;margin-top:5px}
+ #menu .seg button{padding:8px 10px}
+ #menu .go{min-width:0}
+ #menu .tr button{flex:1 1 calc(50% - 8px);min-height:44px}
+ #menu #mdGrowthRow{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ #menu h1{font-size:56px}
+ #menu .team{font-size:12px}
+ #menu .team i{font-size:13px}
+ #menu #tabSeg button{padding:8px 15px}
+}
+
 </style>
 </head>
 <body>
