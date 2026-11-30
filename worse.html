@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matchday — 1 Billion Times Worse Edition</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #160000; }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,0,0,.12) 0 3px, transparent 3px 7px);
+      mix-blend-mode: screen;
+    }
+    #gameFrame {
+      position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+      filter: blur(1.8px) contrast(.72) saturate(.65) hue-rotate(155deg);
+      transform: scale(1.015) rotate(.15deg); transform-origin: center;
+    }
+    #worseBanner {
+      position: fixed; z-index: 30; left: 50%; top: 8px; transform: translateX(-50%) rotate(-1deg);
+      min-width: 220px; text-align: center; border: 4px solid #111;
+      border-radius: 12px; background: #ff3131; color: #fff; padding: 9px 14px;
+      box-shadow: 7px 7px 0 #111; font: 900 16px/1.1 Impact, Arial Black, sans-serif;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    #worseBanner button {
+      margin-left: 8px; border: 2px solid #111; border-radius: 7px; background: #ffe84a;
+      color: #111; font: 900 13px Impact, Arial Black, sans-serif; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="gameFrame" src="index.html" title="Matchday 1 Billion Times Worse Edition"></iframe>
+  <div id="worseBanner">
+    1 BILLION TIMES WORSE
+    <button id="normalButton" type="button">FIX IT</button>
+  </div>
+  <script>
+    const frame = document.getElementById('gameFrame');
+    document.getElementById('normalButton').addEventListener('click', () => {
+      location.href = 'index.html';
+    });
+
+    // Deliberately terrible arcade controls: every movement key is scrambled.
+    const swap = { ArrowUp:'ArrowDown', ArrowDown:'ArrowUp', ArrowLeft:'ArrowRight', ArrowRight:'ArrowLeft', w:'s', s:'w', a:'d', d:'a' };
+    addEventListener('keydown', event => {
+      if (!swap[event.key]) return;
+      event.preventRepeat = true;
+      event.preventDefault();
+      try {
+        frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: swap[event.key], code: event.code, bubbles: true }));
+      } catch (_) {}
+    }, true);
+    addEventListener('keyup', event => {
+      if (!swap[event.key]) return;
+      event.preventDefault();
+      try {
+        frame.contentWindow.dispatchEvent(new KeyboardEvent('keyup', { key: swap[event.key], code: event.code, bubbles: true }));
+      } catch (_) {}
+    }, true);
+
+    // Make the HUD aggressively wobbly.
+    setInterval(() => {
+      const banner = document.getElementById('worseBanner');
+      banner.style.left = `${49.5 + Math.random()}%`;
+      banner.style.top = `${7 + Math.random() * 4}px`;
+    }, 180);
+  </script>
+</body>
+</html>
