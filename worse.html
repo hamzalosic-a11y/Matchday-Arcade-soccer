@@ -3,70 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Matchday — 1 Billion Times Worse Edition</title>
+  <title>Matchday — 10 Trillion Times Worse</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #160000; }
-    body::after {
-      content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(255,0,0,.12) 0 3px, transparent 3px 7px);
-      mix-blend-mode: screen;
-    }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #120000; }
     #gameFrame {
-      position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
-      filter: blur(1.8px) contrast(.72) saturate(.65) hue-rotate(155deg);
-      transform: scale(1.015) rotate(.15deg); transform-origin: center;
+      position: fixed; inset: -7.5%; width: 115%; height: 115%; border: 0;
+      filter: blur(4px) contrast(.45) saturate(.25) hue-rotate(285deg) invert(.12);
+      transform: scale(.92) rotate(2.5deg); transform-origin: 50% 50%;
     }
-    #worseBanner {
-      position: fixed; z-index: 30; left: 50%; top: 8px; transform: translateX(-50%) rotate(-1deg);
-      min-width: 220px; text-align: center; border: 4px solid #111;
-      border-radius: 12px; background: #ff3131; color: #fff; padding: 9px 14px;
-      box-shadow: 7px 7px 0 #111; font: 900 16px/1.1 Impact, Arial Black, sans-serif;
-      letter-spacing: .04em; text-transform: uppercase;
+    #crapLayer {
+      position: fixed; inset: 0; z-index: 20; pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,0,0,.16) 0 2px, transparent 2px 9px),
+        repeating-linear-gradient(90deg, rgba(0,255,255,.10) 0 1px, transparent 1px 13px);
+      mix-blend-mode: screen;
+      animation: staticFlash .12s steps(2,end) infinite;
     }
-    #worseBanner button {
-      margin-left: 8px; border: 2px solid #111; border-radius: 7px; background: #ffe84a;
-      color: #111; font: 900 13px Impact, Arial Black, sans-serif; cursor: pointer;
+    #zone {
+      position: fixed; z-index: 30; left: 50%; top: 8px; transform: translateX(-50%) rotate(-2deg);
+      min-width: 280px; max-width: calc(100vw - 20px); text-align: center;
+      border: 5px solid #111; border-radius: 4px; background: #ff2424; color: #fff;
+      padding: 8px 10px; box-shadow: 9px 9px 0 #111;
+      font: 900 clamp(13px,3vw,18px)/1 Impact, Arial Black, sans-serif; letter-spacing: .05em;
+      animation: shake .09s steps(2,end) infinite;
     }
+    #zone button {
+      margin-left: 8px; border: 3px solid #111; border-radius: 3px; background: #ffe62d;
+      color: #111; min-height: 34px; font: 900 12px Impact, Arial Black, sans-serif; cursor: pointer;
+    }
+    #fakeLag {
+      position: fixed; z-index: 31; right: 8px; bottom: 8px; pointer-events: none;
+      color: #ffef70; background: #250000; border: 2px solid #ffef70;
+      padding: 6px 8px; font: 900 12px monospace;
+    }
+    @keyframes staticFlash { 0% { opacity: .25 } 50% { opacity: .75 } 100% { opacity: .35 } }
+    @keyframes shake { 0% { margin-left: -3px } 50% { margin-left: 4px } 100% { margin-left: 0 } }
   </style>
 </head>
 <body>
-  <iframe id="gameFrame" src="index.html" title="Matchday 1 Billion Times Worse Edition"></iframe>
-  <div id="worseBanner">
-    1 BILLION TIMES WORSE
+  <iframe id="gameFrame" src="index.html" title="Matchday 10 Trillion Times Worse Edition"></iframe>
+  <div id="crapLayer"></div>
+  <div id="zone">
+    10,000,000,000,000× WORSE
     <button id="normalButton" type="button">FIX IT</button>
   </div>
+  <div id="fakeLag">FAKE LATENCY: <span id="lag">999</span> MS</div>
   <script>
     const frame = document.getElementById('gameFrame');
-    document.getElementById('normalButton').addEventListener('click', () => {
-      location.href = 'index.html';
-    });
+    document.getElementById('normalButton').addEventListener('click', () => location.href = 'index.html');
 
-    // Deliberately terrible arcade controls: every movement key is scrambled.
-    const swap = { ArrowUp:'ArrowDown', ArrowDown:'ArrowUp', ArrowLeft:'ArrowRight', ArrowRight:'ArrowLeft', w:'s', s:'w', a:'d', d:'a' };
-    addEventListener('keydown', event => {
-      if (!swap[event.key]) return;
-      event.preventRepeat = true;
+    const swap = {
+      ArrowUp:'s', ArrowDown:'w', ArrowLeft:'d', ArrowRight:'a',
+      w:'ArrowDown', s:'ArrowUp', a:'ArrowRight', d:'ArrowLeft'
+    };
+    function relay(type, event) {
+      const key = swap[event.key];
+      if (!key) return;
       event.preventDefault();
       try {
-        frame.contentWindow.dispatchEvent(new KeyboardEvent('keydown', { key: swap[event.key], code: event.code, bubbles: true }));
+        frame.contentWindow.dispatchEvent(new KeyboardEvent(type, {
+          key, code: event.code, bubbles: true, cancelable: true
+        }));
       } catch (_) {}
-    }, true);
-    addEventListener('keyup', event => {
-      if (!swap[event.key]) return;
-      event.preventDefault();
-      try {
-        frame.contentWindow.dispatchEvent(new KeyboardEvent('keyup', { key: swap[event.key], code: event.code, bubbles: true }));
-      } catch (_) {}
-    }, true);
+    }
+    addEventListener('keydown', event => relay('keydown', event), true);
+    addEventListener('keyup', event => relay('keyup', event), true);
 
-    // Make the HUD aggressively wobbly.
     setInterval(() => {
-      const banner = document.getElementById('worseBanner');
-      banner.style.left = `${49.5 + Math.random()}%`;
-      banner.style.top = `${7 + Math.random() * 4}px`;
-    }, 180);
+      const key = ['w','a','s','d','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'][(Math.random()*8)|0];
+      try { frame.contentWindow.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true })); } catch (_) {}
+      document.getElementById('lag').textContent = String(900 + ((Math.random()*900)|0));
+    }, 420);
+
+    setInterval(() => {
+      frame.style.transform = `scale(${.88 + Math.random()*.09}) rotate(${(Math.random()-0.5)*7}deg)`;
+      frame.style.filter = `blur(${2 + Math.random()*5}px) contrast(${.35 + Math.random()*.3}) saturate(.25) hue-rotate(${(Math.random()*360)|0}deg)`;
+    }, 130);
   </script>
 </body>
 </html>
